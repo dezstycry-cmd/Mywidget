@@ -205,6 +205,15 @@ public class ScheduleWidget extends AppWidgetProvider {
         boolean today = offset == 0;
 
         RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.widget_hello);
+
+        // Tapping the widget body opens the full timetable app.
+        Intent openApp = new Intent(ctx, MainActivity.class);
+        openApp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent openPending = PendingIntent.getActivity(
+                ctx, 200, openApp,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        rv.setOnClickPendingIntent(R.id.widgetRoot, openPending);
+
         int themeIndex = sp.getInt(MainActivity.KEY_THEME, 0);
         int[] accents = MainActivity.ACCENTS;
         PINK = accents[Math.max(0, Math.min(themeIndex, accents.length - 1))];

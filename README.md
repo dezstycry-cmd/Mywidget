@@ -12,3 +12,4 @@ Android-приложение с редактируемым недельным р
 
 ## Сборка без Android Studio
 Загрузите содержимое этой папки в корень репозитория GitHub. Откройте Actions и дождитесь завершения workflow **Build Android APK**. Готовый файл находится в артефакте `MyWidget2-APK` внутри `app-debug.apk`.
+\n\n### Widget interaction\nTap the main widget area to open the full timetable app. The day label remains a separate quick action.\n
